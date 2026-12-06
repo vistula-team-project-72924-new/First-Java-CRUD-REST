@@ -37,6 +37,13 @@ public class CustomerController {
         return repository.findByFirstNameContainingIgnoreCaseOrLastNameContainingIgnoreCase(name, name);
     }
 
+    @GetMapping("/statistics")
+    public CustomerStatistics getStatistics() {
+        return new CustomerStatistics(repository.count(), "73597");
+    }
+
+    public record CustomerStatistics(long totalCustomers, String contributorStudentId) {}
+
     @GetMapping("/{id}")
     public Customer getCustomerById(@PathVariable Long id) {
         return repository.findById(id)
